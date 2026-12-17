@@ -84,8 +84,10 @@ thead th{font-size:14px;font-weight:650}
 tr>:first-child{position:sticky;left:0;text-align:left;padding-inline:18px;z-index:1}
 tr>:first-child:not([colspan]){border-right:1px solid var(--line)}
 #cf_main tr:not(:first-child)>:nth-child(5),#cf_main tbody tr>:nth-child(5),#cf_main thead tr:first-child th:last-child{border-left:1px solid var(--line)}
-.category th{background:color-mix(in srgb,var(--teal) 8%,var(--panel));color:var(--teal);font-size:14px;font-style:italic;font-weight:540}
-.ours>*{background:color-mix(in srgb,var(--accent) 8%,var(--panel));color:var(--accent)}
+:root:not(.dark) .table-scroll{--line:#bccdcf;--group-fill:#cde3e0;--group-ink:#004e52;--ours-fill:#f5d9d2;--ours-ink:#913b2e}
+.category th{background:var(--group-fill,color-mix(in srgb,var(--teal) 8%,var(--panel)));color:var(--group-ink,var(--teal));font-size:14px;font-style:italic;font-weight:540}
+.ours>*{background:var(--ours-fill,color-mix(in srgb,var(--accent) 8%,var(--panel)));color:var(--ours-ink,var(--accent))}
+.ours td sup{color:inherit}
 #comparison b,.ours th{font-weight:760}
 #comparison u{text-underline-offset:3px;text-decoration-thickness:1.3px}
 tbody td{position:relative}
