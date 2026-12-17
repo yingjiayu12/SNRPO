@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="description" content="SNRPO learns from repeated lives in a single FPS match. Watch two complete CrossFire matches and explore results on CrossFire and ViZDoom.">
+  <title>Learning from Natural Resets | SNRPO</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="project.js" defer></script>
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.8c0-1.4 1.5-2.2 2.7-1.5l12 7.2c1.1.7 1.1 2.3 0 3l-12 7.2C7.5 21.4 6 20.6 6 19.2z"/></symbol>
+  <symbol id="quote" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 6h8v7c0 4-3 6-7 7v-3q4-1 4-4H2zm12 0h8v7c0 4-3 6-7 7v-3q4-1 4-4h-5z"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 1"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+</svg>
+<header>
+  <nav class="wrap" aria-label="Sections">
+    <a class="logo" href="#overview"><img src="assets/mark.svg" alt="">SNRPO</a>
+    <div id="links">
+      <a href="#overview" aria-current="location">Overview</a><a href="#demos">Demos</a>
+      <a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a>
+    </div>
+    <button id="theme" aria-label="Switch to dark theme"><svg><use href="#moon"/></svg></button>
+    <button id="toggle" aria-label="Navigation menu" aria-controls="links" aria-expanded="false"><svg><use href="#menu"/></svg></button>
+  </nav>
+</header>
+<main>
+  <div class="sky" aria-hidden="true"><canvas></canvas></div>
+  <section class="hero wrap" id="overview">
+    <h1>Learning from <span>Natural Resets</span><span class="sr-only">:</span>
+      <small>Exploring Group-Relative Policy Optimization within a Single Long-Horizon Trajectory in FPS Games</small>
+    </h1>
+    <div id="authors"></div>
+    <div class="affiliations"><span><sup>1</sup>East China Normal University</span><span><sup>2</sup>Tencent Turing Lab</span></div>
+    <div class="roles"><span><sup>‡</sup> Equal contribution</span><span><sup>*</sup> Project leader</span><span><sup>†</sup> Corresponding author</span></div>
+    <div class="actions">
+      <a class="btn primary" href="#demos"><svg><use href="#play"/></svg>Watch demos</a>
+      <a class="btn" href="#citation"><svg><use href="#quote"/></svg>BibTeX</a>
+    </div>
+  </section>
+  <section id="demos" class="wrap" aria-label="Full CrossFire matches">
+    <article>
+      <div class="screen">
+        <video playsinline controls preload="none" poster="assets/media/ship.jpg" aria-label="New Transport Ship, complete CrossFire match" src="assets/media/ship.mp4"></video>
+        <button class="cover" aria-label="Play New Transport Ship"><span><svg><use href="#play"/></svg></span><time datetime="PT3M31S">03:31</time></button>
+      </div>
+      <div class="caption"><h2>New Transport Ship</h2><span>Training map</span></div>
+    </article>
+    <article>
+      <div class="screen">
+        <video playsinline controls preload="none" poster="assets/media/desert.jpg" aria-label="Desert-1, complete CrossFire match" src="assets/media/desert.mp4"></video>
+        <button class="cover" aria-label="Play Desert-1"><span><svg><use href="#play"/></svg></span><time datetime="PT9M5S">09:05</time></button>
+      </div>
+      <div class="caption"><h2>Desert-1</h2><span>Unseen map</span></div>
+    </article>
+    <p class="legend">CrossFire · 1 vs. 8 bots · Full match recordings</p>
+  </section>
+  <section class="block" id="abstract">
+    <h2>Abstract</h2>
+    <p>Can an agent learn from a single match that takes several minutes to play? In first-person shooters, each respawn gives the agent another attempt at the same objective. SNRPO uses the other lives in that match to estimate a reference rate of progress. It then rewards actions according to how much progress they produce and how long they take. This lets the policy learn from one complete trajectory at a time without a learned critic.</p>
+    <p>Across ten Easy matches in CrossFire, the agent reached 40 kills in <strong>244 seconds on average</strong>, down from 389 seconds for the pretrained policy with real-time chunking. Its kill/death ratio rose from 2.03 to 2.65. In ViZDoom, SNRPO also improved the speed and combat performance of Qwen3.5-4B without supervised fine-tuning.</p>
+  </section>
+  <section class="block" id="method">
+    <h2>Method</h2>
+    <p class="lead">One match provides its own comparison group.</p>
+    <figure>
+      <a href="assets/figures/snrpo.png" target="_blank" rel="noopener" aria-label="Open the full-size SNRPO framework diagram">
+        <img loading="lazy" src="assets/figures/snrpo.png" alt="SNRPO training loop from a rollout split at respawns to a policy update over executed actions.">
+      </a>
+    </figure>
+    <ol class="steps">
+      <li><h3>Split at respawns</h3>Each life is a new attempt. The match continues, so the score and the rest of the world carry over.</li>
+      <li><h3>Compare progress rates</h3>Hold out one life. Divide the kills in all other lives by their combined duration to estimate kills per second.</li>
+      <li><h3>Credit executed actions</h3>Compare subsequent rewards with the progress expected in the same time. Discount distant events and update only actions the agent executed.</li>
+    </ol>
+  </section>
+  <section class="block" id="results">
+    <h2>Results</h2>
+    <figure class="benchmark">
+      <a href="assets/figures/benchmarks.png" target="_blank" rel="noopener">
+        <img loading="lazy" src="assets/figures/benchmarks.png" alt="CrossFire and ViZDoom results across models. Coral bars show SNRPO.">
+      </a>
+      <figcaption>Coral bars show SNRPO. Longer bars indicate better performance within each metric. The outer labels give SNRPO’s scores. BR stands for Beginner Recommended.</figcaption>
+    </figure>
+    <div class="choices" role="group" aria-label="Evaluation setting"></div>
+    <div id="comparison" aria-live="polite">
+      <p class="lead"></p>
+      <table><thead></thead><tbody></tbody></table>
+      <p class="note"></p>
+    </div>
+    <details>
+      <summary>ViZDoom training curves over 72 epochs</summary>
+      <figure><a href="assets/figures/training.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/figures/training.png" alt="Task reward and kill/death ratio increase as average episode duration falls over training."></a></figure>
+    </details>
+  </section>
+  <section class="block" id="citation">
+    <h2>Citation</h2>
+    <div class="citebox">
+      <div><span>BibTeX · Working paper</span><button id="copyBtn"><svg><use href="#copy"/></svg><span aria-live="polite">Copy</span></button></div>
+      <pre id="bib"></pre>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><a class="logo" href="#overview"><img src="assets/mark.svg" alt="">SNRPO</a><span>Page inspired by <a href="https://tencent.github.io/AnchorNavPage/">AnchorNav</a>.</span><a href="#overview">Back to top ↑</a></footer>
+</body>
+</html>

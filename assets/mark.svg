@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <path fill="#aa4c3c" transform="rotate(0 20 20)" d="M18.2 12  16 1 h8 L21.8 12Z"/>
+  <path fill="#db8171" transform="rotate(30 20 20)" d="M18.2 12  17 4 h6 L21.8 12Z"/>
+  <path fill="#c8ad95" transform="rotate(60 20 20)" d="M18.2 12  16.5 3 h7 L21.8 12Z"/>
+  <path fill="#fbe5a9" transform="rotate(90 20 20)" d="M18.2 12  16 6 h8 L21.8 12Z"/>
+  <path fill="#429c87" transform="rotate(120 20 20)" d="M18.2 12  17 2 h6 L21.8 12Z"/>
+  <path fill="#005e63" transform="rotate(150 20 20)" d="M18.2 12  16.5 4 h7 L21.8 12Z"/>
+  <path fill="#83a9bc" transform="rotate(180 20 20)" d="M18.2 12  16 1 h8 L21.8 12Z"/>
+  <path fill="#6375aa" transform="rotate(210 20 20)" d="M18.2 12  17 4 h6 L21.8 12Z"/>
+  <path fill="#bbcae9" transform="rotate(240 20 20)" d="M18.2 12  16.5 3 h7 L21.8 12Z"/>
+  <path fill="#83a9bc" transform="rotate(270 20 20)" d="M18.2 12  16 6 h8 L21.8 12Z"/>
+  <path fill="#429c87" transform="rotate(300 20 20)" d="M18.2 12  17 2 h6 L21.8 12Z"/>
+  <path fill="#005e63" transform="rotate(330 20 20)" d="M18.2 12  16.5 4 h7 L21.8 12Z"/>
+</svg>
