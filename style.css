@@ -108,11 +108,9 @@ td sup{font-weight:750;margin:0;position:absolute}
   #cf_ood h3::after{display:none}
   .category th{font-size:13px}
 }
-.block .note,details,.citebox{font-size:14px;color:var(--dim)}
+.block .note,.citebox{font-size:14px;color:var(--dim)}
 .benchmark{max-width:800px;margin:0 auto 32px;border:none}
 figcaption{font-size:14px;line-height:1.6;margin-top:14px;color:#435d68}
-details{margin-top:26px}
-summary{cursor:pointer;color:var(--teal);font-weight:520}
 #citation{border:none}
 .citebox{border-radius:14px;border:1px solid var(--line);background:var(--panel);overflow:hidden}
 .citebox div{justify-content:space-between;padding:15px 22px;border-bottom:1px solid var(--line)}
