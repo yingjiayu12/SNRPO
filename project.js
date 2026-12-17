@@ -3,7 +3,7 @@ const authors = [
   ['Jiayu Ying','1‡'], ['Xianghui Ze','2‡'], ['Shihang Zhang','1'],
   ['Jiajun Chen'], ['Yijiao Zhu'], ['Yujie Deng'], ['Shize Zhang'],
   ['Sha Yang'], ['Xin Jiang'], ['Hanwen Gu'], ['Congchi Yin'],
-  ['Jiayan Deng'], ['Shaoguo Wen'],
+  ['Jiayan Deng'], ['Shaoguo Wen','*'],
   ['Wen Gao','2*'], ['Xin Tan','1†']
 ];
 const $ = s => document.querySelector(s);
