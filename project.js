@@ -39,24 +39,51 @@ $('#copyBtn').onclick = async () => {
 // Load each complete recording only when requested.
 for (const video of all('video')) {
   const cover = video.nextElementSibling;
+  const mp4 = video.src;
+  const playlist = mp4.replace(/\.mp4$/, '/full.m3u8');
+  const nativeHls = !!video.canPlayType('application/vnd.apple.mpegurl');
+  const hevc = 'video/mp4; codecs="hvc1.1.6.L120.B0"';
+  const mseHls = window.Hls?.isSupported() && window.MediaSource?.isTypeSupported(hevc);
+  let fullHD = location.protocol !== 'file:' && (mseHls || (nativeHls && video.canPlayType(hevc)));
+  let hls;
   video.controls = false;
   video.tabIndex = -1;
-  cover.onclick = async () => {
+  function play() {
+    video.play().catch(error => {
+      if (error.name === 'NotSupportedError') recover();
+    });
+  }
+  function recover() {
+    if (fullHD) {
+      const time = video.currentTime;
+      fullHD = false;
+      hls?.destroy();
+      video.src = mp4;
+      if (time > 0) video.currentTime = time;
+      play();
+    } else if (video.error && cover.isConnected) {
+      const link = document.createElement('a');
+      link.href = mp4;
+      link.className = 'cover';
+      link.textContent = 'Open MP4 directly ↗';
+      cover.replaceWith(link);
+    }
+  }
+  cover.onclick = () => {
     cover.hidden = true;
     video.controls = true;
     video.tabIndex = 0;
     video.focus({preventScroll:true});
-    try {
-      await video.play();
+    video.onerror = recover;
+    if (fullHD && nativeHls && video.canPlayType(hevc)) {
+      video.src = playlist;
+    } else if (fullHD && mseHls) {
+      hls = new Hls({maxBufferLength:20, maxMaxBufferLength:32, backBufferLength:30});
+      hls.on(Hls.Events.ERROR, (_,data) => { if (fullHD && data.fatal) recover(); });
+      hls.loadSource(playlist);
+      hls.attachMedia(video);
     }
-    catch {
-      if (!video.error) return;
-      const fallback = document.createElement('a');
-      fallback.href = video.src;
-      fallback.className = 'cover';
-      fallback.textContent = 'Open MP4 directly ↗';
-      cover.replaceWith(fallback);
-    }
+    play();
   };
   video.onplay = () => all('video').filter(v => v!==video).forEach(v=>v.pause());
 }
