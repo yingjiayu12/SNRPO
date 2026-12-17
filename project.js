@@ -1,24 +1,30 @@
 // Author order also controls the draft BibTeX entry. 1 = ECNU, 2 = Tencent Turing Lab.
 const authors = [
   ['Jiayu Ying','1‡'], ['Xianghui Ze','2‡'], ['Shihang Zhang','1'],
+  ['Jiajun Chen'], ['Yijiao Zhu'], ['Yujie Deng'], ['Shize Zhang'],
+  ['Sha Yang'], ['Xin Jiang'], ['Hanwen Gu'], ['Congchi Yin'],
+  ['Jiayan Deng'], ['Shaoguo Wen'],
   ['Wen Gao','2*'], ['Xin Tan','1†']
 ];
 const $ = s => document.querySelector(s);
 const all = s => [...document.querySelectorAll(s)];
 for (const [name, role] of authors) {
   const label = document.createElement('span');
-  const mark = document.createElement('sup');
-  mark.textContent = role;
-  label.append(name, mark);
+  label.textContent = name;
+  if (role) {
+    const mark = document.createElement('sup');
+    mark.textContent = role;
+    label.append(mark);
+  }
   $('#authors').append(label);
 }
 const title = $('h1').textContent.trim().replace(/\s+/g,' ');
 $('#bib').textContent = [
-  '@unpublished{ying2026snrpo,',
-  '  title  = {' + title.replace('FPS','{FPS}') + '},',
-  '  author = {' + authors.map(a=>a[0]).join(' and ') + '},',
-  '  year   = {2026},',
-  '  note   = {Manuscript in preparation}',
+  '@misc{ying2026snrpo,',
+  '  title={' + title.replace('FPS','{FPS}') + '},',
+  '  author={' + authors.map(a=>a[0]).join(' and ') + '},',
+  '  year={2026},',
+  '  note={Manuscript}',
   '}'
 ].join('\n');
 
