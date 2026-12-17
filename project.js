@@ -88,46 +88,16 @@ for (const video of all('video')) {
   video.onplay = () => all('video').filter(v => v!==video).forEach(v=>v.pause());
 }
 
-const settings = [
-  {
-    name:'CrossFire · Easy',
-    summary:'SNRPO reached 40 kills in 37.3% less time than the base policy.',
-    rows:[['Pretrained + RTC',389,'2.03'],['Base + GRPO',358,'1.95'],['SNRPO',244,'2.65']]
-  },
-  {
-    name:'CrossFire · Beginner',
-    summary:'On Beginner Recommended, SNRPO cut the average match by a full minute.',
-    rows:[['Pretrained + RTC',326,'5.33'],['Base + GRPO',319,'6.78'],['SNRPO',266,'7.84']]
-  },
-  {
-    name:'Desert-1',
-    summary:'On an unseen map, the best 40-kill run fell from 886 to 544 seconds.',
-    rows:[['Pretrained + RTC',886,'1.54'],['SNRPO',544,'2.25']],
-    note:'Four Easy 1 vs. 8 matches per policy. Time is the fastest run to 40 kills. The agent never saw Desert-1 during supervised fine-tuning or reinforcement learning.'
-  },
-  {
-    name:'ViZDoom',
-    summary:'Starting from Qwen3.5-4B, SNRPO more than doubled the kill/death ratio.',
-    rows:[['Qwen3.5-4B',125.6,'2.94'],['Base + GRPO',109.5,'3.77'],['SNRPO',97.8,'5.97']],
-    note:'Ten episodes per policy in a respawn-enabled scenario. All three policies reached 40 kills in every episode. Time is measured on the game clock.'
-  }
-];
-function compare(setting) {
-  const best = setting.name === 'Desert-1';
-  all('.choices button').forEach((b,i)=>b.setAttribute('aria-pressed',settings[i]===setting));
-  $('#comparison .lead').textContent = setting.summary;
-  $('thead').innerHTML = '<tr><th scope="col">Policy</th><th scope="col">'+(best?'Best':'Mean')+' time ↓</th><th scope="col">K/D ↑</th></tr>';
-  $('tbody').innerHTML = setting.rows.map(([policy,time,kd]) =>
-    '<tr><th scope="row">'+policy+'</th><td>'+time+' s</td><td>'+kd+'</td></tr>').join('');
-  $('.note').textContent = (setting.note || 'Ten 1 vs. 8 matches per policy on New Transport Ship. All three policies reached 40 kills in every match. Time is measured in real seconds.') + ' K/D is total kills divided by total deaths.';
+const settings = all('.choices button');
+for (const button of settings) {
+  button.onclick = () => {
+    for (const option of settings) {
+      const selected = option === button;
+      option.setAttribute('aria-pressed', selected);
+      document.getElementById(option.getAttribute('aria-controls')).hidden = !selected;
+    }
+  };
 }
-for (const s of settings) {
-  const b=document.createElement('button');
-  b.textContent = s.name;
-  b.onclick = ()=>compare(s);
-  $('.choices').append(b);
-}
-compare(settings[0]);
 
 function menu(open) {
   $('#links').classList.toggle('open',open);

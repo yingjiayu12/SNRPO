@@ -7,9 +7,9 @@
   <meta name="description" content="SNRPO learns from repeated lives in a single FPS match. Watch two complete CrossFire matches and explore results on CrossFire and ViZDoom.">
   <title>Learning from Natural Resets | SNRPO</title>
   <link rel="icon" href="assets/mark.svg">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
   <script src="assets/vendor/hls.min.js" defer></script>
-  <script src="project.js?v=2" defer></script>
+  <script src="project.js?v=3" defer></script>
 </head>
 <body>
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -71,8 +71,8 @@
     <h2>Method</h2>
     <p class="lead">One match provides its own comparison group.</p>
     <figure>
-      <a href="assets/figures/snrpo.png" target="_blank" rel="noopener" aria-label="Open the full-size SNRPO framework diagram">
-        <img loading="lazy" src="assets/figures/snrpo.png" alt="SNRPO training loop from a rollout split at respawns to a policy update over executed actions.">
+      <a href="assets/figures/snrpo.svg" target="_blank" rel="noopener" aria-label="Open the full-size SNRPO framework diagram">
+        <img loading="lazy" src="assets/figures/snrpo.svg" alt="SNRPO training loop from a rollout split at respawns to a policy update over executed actions.">
       </a>
     </figure>
     <ol class="steps">
@@ -84,20 +84,69 @@
   <section class="block" id="results">
     <h2>Results</h2>
     <figure class="benchmark">
-      <a href="assets/figures/benchmarks.png" target="_blank" rel="noopener">
-        <img loading="lazy" src="assets/figures/benchmarks.png" alt="CrossFire and ViZDoom results across models. Coral bars show SNRPO.">
+      <a href="assets/figures/benchmarks.svg" target="_blank" rel="noopener">
+        <img loading="lazy" src="assets/figures/benchmarks.svg" alt="CrossFire and ViZDoom results across models. Coral bars show SNRPO.">
       </a>
       <figcaption>Coral bars show SNRPO. Longer bars indicate better performance within each metric. The outer labels give SNRPO’s scores. BR stands for Beginner Recommended.</figcaption>
     </figure>
-    <div class="choices" role="group" aria-label="Evaluation setting"></div>
-    <div id="comparison" aria-live="polite">
-      <p class="lead"></p>
-      <table><thead></thead><tbody></tbody></table>
-      <p class="note"></p>
+    <div class="choices" role="group" aria-label="Evaluation setting"><button aria-pressed="true" aria-controls="cf_main">CrossFire</button><button aria-pressed="false" aria-controls="doom_main">ViZDoom</button><button aria-pressed="false" aria-controls="cf_ood">Desert-1</button></div>
+    <div id="comparison">
+      <div id="cf_main">
+        <h3>CrossFire · 10 matches per method at each difficulty</h3>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="CrossFire results">
+          <table aria-label="CrossFire · 10 matches per method at each difficulty"><thead><tr><td></td><th scope="colgroup" colspan="3">Easy</th><th scope="colgroup" colspan="3">Beginner Recommended</th></tr><tr><th scope="col">Method</th><th scope="col">SR (%) ↑</th><th scope="col"><i>T</i><sub>ep</sub> (s) ↓</th><th scope="col">K/D ↑</th><th scope="col">SR (%) ↑</th><th scope="col"><i>T</i><sub>ep</sub> (s) ↓</th><th scope="col">K/D ↑</th></tr></thead>
+<tbody><tr class="category"><th colspan="7" scope="rowgroup">Closed-source models</th></tr>
+<tr><th scope="row">GPT-6.1 Sol</th><td><u>0</u></td><td>654</td><td>0.22</td><td><u>0</u></td><td>1188</td><td>0.68</td></tr>
+<tr><th scope="row">Gemini 3.8 Flash</th><td><u>0</u></td><td>696</td><td>0.12</td><td><u>0</u></td><td>972</td><td>0.28</td></tr>
+<tr><th scope="row">Claude Opus 4.7</th><td><u>0</u></td><td>540</td><td>0.11</td><td><u>0</u></td><td>1032</td><td>0.21</td></tr>
+<tr><th scope="row">Gemini-4-Hydrogen</th><td><u>0</u></td><td>834</td><td>0.22</td><td><u>0</u></td><td>1188</td><td>0.86</td></tr>
+</tbody><tbody><tr class="category"><th colspan="7" scope="rowgroup">Open-source game agents</th></tr>
+<tr><th scope="row">Lumine 2</th><td><b>100</b></td><td>414</td><td>1.96</td><td><b>100</b></td><td>366</td><td>5.48</td></tr>
+<tr><th scope="row">GameScaling-9B-S3</th><td><u>0</u></td><td>750</td><td>0.42</td><td><u>0</u></td><td>1134</td><td>0.76</td></tr>
+<tr><th scope="row">Player-1-9B</th><td><u>0</u></td><td>564</td><td>0.20</td><td><u>0</u></td><td>1146</td><td>0.63</td></tr>
+</tbody><tbody><tr class="category"><th colspan="7" scope="rowgroup">Our policies</th></tr>
+<tr><th scope="row">Pretrained policy + RTC (Base)</th><td><b>100</b></td><td>389</td><td><u>2.03</u></td><td><b>100</b></td><td>326</td><td>5.33</td></tr>
+<tr><th scope="row">Base + GRPO</th><td><b>100</b></td><td><u>358</u></td><td>1.95</td><td><b>100</b></td><td><u>319</u></td><td><u>6.78</u></td></tr>
+<tr class="ours"><th scope="row">SNRPO (Ours)</th><td><b>100</b></td><td><b>244</b></td><td><b>2.65</b></td><td><b>100</b></td><td><b>266</b></td><td><b>7.84</b></td></tr>
+</tbody></table>
+        </div>
+        <p class="note"><b>Bold</b> and <u>underline</u> mark the best and second-best distinct values per column. SR is the share of matches reaching 40 kills. Mean episode time includes timeouts. K/D is total kills divided by total deaths.</p>
+      </div>
+      <div id="doom_main" hidden>
+        <h3>ViZDoom · 10 episodes per method</h3>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="ViZDoom results">
+          <table aria-label="ViZDoom · 10 episodes per method"><thead><tr><th scope="col">Method</th><th scope="col">SR (%) ↑</th><th scope="col"><i>T</i><sub>ep</sub> (s) ↓</th><th scope="col"><i>T</i><span class="indices"><sup>best</sup><sub>40</sub></span> (s) ↓</th><th scope="col">Total K ↑</th><th scope="col">Total D ↓</th><th scope="col">K/D ↑</th></tr></thead>
+<tbody><tr class="category"><th colspan="7" scope="rowgroup">Closed-source models</th></tr>
+<tr><th scope="row">GPT-6.1 Sol</th><td><b>100.0</b></td><td>213.9</td><td>160.3</td><td><b>400</b></td><td>446</td><td>0.90</td></tr>
+<tr><th scope="row">Claude Opus 4.7</th><td><u>80.0</u></td><td>236.1</td><td>183.5</td><td><u>380</u></td><td>510</td><td>0.75</td></tr>
+<tr><th scope="row">Gemini 3.8 Flash</th><td>50.0</td><td>272.1</td><td>212.0</td><td>342</td><td>439</td><td>0.78</td></tr>
+<tr><th scope="row">Claude Haiku 5.5</th><td>20.0</td><td>271.0</td><td>145.2</td><td>193</td><td>261</td><td>0.74</td></tr>
+</tbody><tbody><tr class="category"><th colspan="7" scope="rowgroup">Open-source baselines</th></tr>
+<tr><th scope="row">GameScaling-9B-S3</th><td><b>100.0</b></td><td>146.4</td><td>119.9</td><td><b>400</b></td><td>164</td><td>2.44</td></tr>
+<tr><th scope="row">Player-1-9B</th><td><b>100.0</b></td><td><u>99.8</u></td><td><u>92.1</u></td><td><b>400</b></td><td><u>80</u></td><td><u>5.00</u></td></tr>
+<tr><th scope="row">Lumine 2</th><td>50.0</td><td>236.3</td><td>94.4</td><td>282</td><td>590</td><td>0.48</td></tr>
+</tbody><tbody><tr class="category"><th colspan="7" scope="rowgroup">Our policies</th></tr>
+<tr><th scope="row">Qwen3.5-4B (Base)</th><td><b>100.0</b></td><td>125.6</td><td>111.1</td><td><b>400</b></td><td>136</td><td>2.94</td></tr>
+<tr><th scope="row">Base + GRPO</th><td><b>100.0</b></td><td>109.5</td><td>94.9</td><td><b>400</b></td><td>106</td><td>3.77</td></tr>
+<tr class="ours"><th scope="row">SNRPO (Ours)</th><td><b>100.0</b></td><td><b>97.8</b><sup>+</sup></td><td><b>89.6</b><sup>+</sup></td><td><b>400</b></td><td><b>67</b><sup>+</sup></td><td><b>5.97</b><sup>+</sup></td></tr>
+</tbody></table>
+        </div>
+        <p class="note"><b>Bold</b> and <u>underline</u> mark the best and second-best distinct values per column. A superscript + marks an improvement over the base. SR is the share of episodes reaching 40 kills. Mean time includes timeouts. Best time counts successful episodes only. Times use the game clock.</p>
+      </div>
+      <div id="cf_ood" hidden>
+        <h3>Cross-map generalization · 4 matches per method</h3>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Desert-1 results">
+          <table aria-label="Cross-map generalization · 4 matches per method"><thead><tr><th scope="col">Method</th><th scope="col">K/D ↑</th><th scope="col"><i>T</i><span class="indices"><sup>best</sup><sub>40</sub></span> (s) ↓</th></tr></thead>
+<tbody><tr><th scope="row">Pretrained + RTC (Base)</th><td>1.54</td><td>886</td></tr>
+<tr class="ours"><th scope="row">SNRPO (Ours)</th><td><b>2.25</b></td><td><b>544</b></td></tr>
+</tbody></table>
+        </div>
+        <p class="note">On Desert-1, one agent faces eight Easy bots. Best time is the fastest successful run to 40 kills. K/D is total kills divided by total deaths.</p>
+      </div>
     </div>
     <details>
       <summary>ViZDoom training curves over 72 epochs</summary>
-      <figure><a href="assets/figures/training.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/figures/training.png" alt="Task reward and kill/death ratio increase as average episode duration falls over training."></a></figure>
+      <figure><a href="assets/figures/training.svg" target="_blank" rel="noopener"><img loading="lazy" src="assets/figures/training.svg" alt="Task reward and kill/death ratio increase as average episode duration falls over training."></a></figure>
     </details>
   </section>
   <section class="block" id="citation">
