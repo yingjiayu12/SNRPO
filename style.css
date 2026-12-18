@@ -70,7 +70,7 @@ article+article .caption span:before{background:#db8171}
 strong{color:var(--accent);font-weight:600}
 .block .lead{text-align:center;font-size:19px;letter-spacing:-.02em}
 figure{margin-top:28px;background:white;padding:2%;border-radius:14px;border:1px solid var(--line)}
-figure img{display:block;width:100%;cursor:zoom-in}
+figure img{display:block;width:100%;height:auto;cursor:zoom-in}
 .steps{counter-reset:n;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);padding:0;margin-top:32px;gap:36px;font-size:15px}
 .steps li:before{counter-increment:n;content:'0' counter(n);color:var(--accent);font:600 14px monospace}
 h3{color:var(--text);font-size:18px;letter-spacing:-.025em;margin:5px 0}
@@ -152,4 +152,27 @@ footer span a{color:var(--accent)}
   .block{width:92%}th,td{padding:14px 6px}.choices button{font-size:12px}
 }
 @media(max-width:375px){.actions{gap:5px}.btn{padding:0 9px;font-size:12px}.btn:not(.primary) svg{display:none}}
+@keyframes rise-in{
+  from{opacity:0;transform:translateY(var(--rise,25px))}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes rings-in{
+  from{opacity:0;transform:scale(1.06)}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+  .sky canvas{animation:rings-in .95s ease-out backwards}
+  .hero>*{--rise:16px;animation:rise-in .6s ease backwards}
+  #authors{animation-delay:80ms}
+  .affiliations{animation-delay:130ms}
+  .roles{animation-delay:160ms}
+  .actions{animation-delay:210ms}
+  .await-entry{opacity:0}
+  .enter{animation:rise-in .6s ease backwards}
+  .block>.lead{animation-delay:70ms}
+  @media(min-width:781px){
+    #demos article+article,.steps li:nth-child(2){animation-delay:90ms}
+    .steps li:nth-child(3){animation-delay:180ms}
+  }
+  .await-entry:focus-within,.enter:focus-within,.actions:focus-within{opacity:1;animation:none}
+}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}

@@ -7,9 +7,9 @@
   <meta name="description" content="SNRPO learns from repeated lives in a single FPS match. Watch two complete CrossFire matches and explore results on CrossFire and ViZDoom.">
   <title>Learning from Natural Resets | SNRPO</title>
   <link rel="icon" href="assets/mark.svg">
-  <link rel="stylesheet" href="style.css?v=7">
-  <script src="assets/vendor/hls.min.js" defer></script>
-  <script src="project.js?v=8" defer></script>
+  <link rel="stylesheet" href="style.css?v=9">
+  <script src="project.js?v=9" defer></script>
+  <script src="assets/vendor/hls.min.js" defer fetchpriority="low"></script>
 </head>
 <body>
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -76,7 +76,7 @@
     <p class="lead">One match provides its own comparison group.</p>
     <figure>
       <a href="assets/figures/snrpo.svg" target="_blank" rel="noopener" aria-label="Open the full-size SNRPO framework diagram">
-        <img loading="lazy" src="assets/figures/snrpo.svg" alt="SNRPO training loop from a rollout split at respawns to a policy update over executed actions.">
+        <img loading="lazy" width="2400" height="979" src="assets/figures/snrpo.svg" alt="SNRPO training loop from a rollout split at respawns to a policy update over executed actions.">
       </a>
     </figure>
     <ol class="steps">
@@ -89,7 +89,7 @@
     <h2>Results</h2>
     <figure class="benchmark">
       <a href="assets/figures/benchmarks.svg" target="_blank" rel="noopener">
-        <img loading="lazy" src="assets/figures/benchmarks.svg" alt="CrossFire and ViZDoom results across models. Coral bars show SNRPO.">
+        <img loading="lazy" width="1600" height="1121" src="assets/figures/benchmarks.svg" alt="CrossFire and ViZDoom results across models. Coral bars show SNRPO.">
       </a>
       <figcaption>Coral bars show SNRPO. Longer bars indicate better performance within each metric. The outer labels give SNRPO’s scores. BR stands for Beginner Recommended.</figcaption>
     </figure>

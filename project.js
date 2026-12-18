@@ -49,8 +49,7 @@ for (const video of all('video')) {
   const playlist = mp4.replace(/\.mp4$/, '/full.m3u8');
   const nativeHls = !!video.canPlayType('application/vnd.apple.mpegurl');
   const hevc = 'video/mp4; codecs="hvc1.1.6.L120.B0"';
-  const mseHls = window.Hls?.isSupported() && window.MediaSource?.isTypeSupported(hevc);
-  let fullHD = location.protocol !== 'file:' && (mseHls || (nativeHls && video.canPlayType(hevc)));
+  let fullHD = false;
   let hls;
   video.controls = false;
   video.tabIndex = -1;
@@ -76,6 +75,8 @@ for (const video of all('video')) {
     }
   }
   cover.onclick = () => {
+    const mseHls = window.Hls?.isSupported() && window.MediaSource?.isTypeSupported(hevc);
+    fullHD = location.protocol !== 'file:' && (mseHls || (nativeHls && video.canPlayType(hevc)));
     cover.hidden = true;
     video.controls = true;
     video.tabIndex = 0;
@@ -174,3 +175,22 @@ try { dark=localStorage.getItem('snrpoThemeV2')==='dark'; } catch {}
 theme(dark);
 draw();
 window.addEventListener('resize',draw);
+
+// Reveal each block once. Leave all content visible if observation is unavailable.
+if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const observer = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting) continue;
+      observer.unobserve(target);
+      target.classList.replace('await-entry', 'enter');
+    }
+  }, {rootMargin:'0px 0px -32px 0px'});
+  const blocks = [
+    '#demos article', '.legend', '.block > h2', '#abstract p', '.lead',
+    '.block figure', '.steps li', '.choices', '#comparison', '.citebox'
+  ];
+  for (const item of all(blocks.join(','))) {
+    observer.observe(item);
+    item.classList.add('await-entry');
+  }
+}
