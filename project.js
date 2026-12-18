@@ -1,6 +1,6 @@
 // Author order also controls the BibTeX entry. 1 = ECNU, 2 = Tencent Turing Lab, 3 = Southeast University, 4 = USTC.
 const authors = [
-  ['Jiayu Ying','1‡'], ['Xianghui Ze','2‡'], ['Shihang Zhang','1'],
+  ['Jiayu Ying','1‡'], ['Xianghui Ze','2‡'], ['Shihang Zhang','1‡'],
   ['Jiajun Chen','2'], ['Yijiao Zhu','2'], ['Yujie Deng','3'], ['Shize Zhang','2'],
   ['Xin Jiang','2'], ['Hanwen Gu','2'], ['Jiayan Deng','2'],
   ['Sha Yang','4'], ['Congchi Yin','2'],
